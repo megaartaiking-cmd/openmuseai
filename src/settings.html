@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenMuseAI Settings</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#111827; color:#e5e7eb; margin:0; padding:24px; }
+  h1 { font-size:20px; } h2 { font-size:15px; margin-top:28px; color:#a78bfa; }
+  label { display:block; font-size:13px; margin:12px 0 4px; color:#9ca3af; }
+  input, select { width:100%; box-sizing:border-box; padding:9px; border-radius:8px; border:1px solid #374151; background:#1f2937; color:#e5e7eb; }
+  .row { display:flex; gap:12px; } .row > div { flex:1; }
+  button { margin-top:20px; padding:11px 18px; border:0; border-radius:8px; background:#7c3aed; color:#fff; font-weight:600; cursor:pointer; }
+  .status { margin-top:14px; font-size:13px; color:#34d399; min-height:18px; }
+  .hint { font-size:12px; color:#6b7280; }
+</style>
+</head>
+<body>
+<h1>OpenMuseAI Settings <span class="hint">v0.2.0</span></h1>
+
+<h2>Proxy</h2>
+<label><input type="checkbox" id="proxyEnabled" style="width:auto"> Enable proxy</label>
+<div class="row">
+  <div><label>Type</label>
+    <select id="proxyType"><option value="http">HTTP</option><option value="https">HTTPS</option><option value="socks5">SOCKS5</option></select></div>
+  <div><label>Port</label><input id="proxyPort" placeholder="8080"></div>
+</div>
+<label>Host</label><input id="proxyHost" placeholder="127.0.0.1">
+<div class="row">
+  <div><label>Username (optional)</label><input id="proxyUser"></div>
+  <div><label>Password (optional)</label><input id="proxyPass" type="password"></div>
+</div>
+
+<h2>VPN Import</h2>
+<p class="hint">Import an OpenVPN (.ovpn) or WireGuard (.conf) profile. OpenMuseAI stores the profile details; routing is handled by your VPN client.</p>
+<input type="file" id="vpnFile" accept=".ovpn,.conf">
+<div class="status" id="vpnStatus"></div>
+
+<button id="save">Save &amp; Reconnect</button>
+<div class="status" id="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+async function load() {
+  const s = await window.openmuse.getSettings();
+  $('proxyEnabled').checked = s.proxy.enabled;
+  $('proxyType').value = s.proxy.type;
+  $('proxyHost').value = s.proxy.host;
+  $('proxyPort').value = s.proxy.port;
+  $('proxyUser').value = s.proxy.username;
+  $('proxyPass').value = s.proxy.password;
+  if (s.vpn && s.vpn.name) $('vpnStatus').textContent = `Imported: ${s.vpn.name} (${s.vpn.type}${s.vpn.endpoint ? ' → ' + s.vpn.endpoint : ''})`;
+}
+$('save').onclick = async () => {
+  await window.openmuse.saveSettings({ proxy: {
+    enabled: $('proxyEnabled').checked, type: $('proxyType').value,
+    host: $('proxyHost').value.trim(), port: $('proxyPort').value.trim(),
+    username: $('proxyUser').value.trim(), password: $('proxyPass').value,
+  }});
+  $('status').textContent = 'Saved. Reconnecting…';
+};
+$('vpnFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const text = await f.text();
+  const vpn = await window.openmuse.importVpn(f.name, text);
+  $('vpnStatus').textContent = `Imported: ${vpn.name} (${vpn.type}${vpn.endpoint ? ' → ' + vpn.endpoint : ''})`;
+};
+load();
+</script>
+</body>
+</html>
