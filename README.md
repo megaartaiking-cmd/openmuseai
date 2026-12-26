@@ -90,3 +90,14 @@ See [LICENSE](LICENSE).
 Free AI skills and projects on [Agensi.io](https://www.agensi.io) and GitHub: [Universal Brain](https://github.com/megaartaiking-cmd/universal-ai-upgrade), [Viral Faceless Shorts Machine](https://github.com/megaartaiking-cmd/viral-faceless-shorts-machine), [Awwwards Website Designer](https://github.com/megaartaiking-cmd/awwwards-website-designer), [Faceless YouTube Automation](https://github.com/megaartaiking-cmd/faceless-youtube-automation), [Code Debugger](https://github.com/megaartaiking-cmd/code-debugger-incident-fixer), and more at https://github.com/megaartaiking-cmd
 
 ⭐ Star this repo if it helps you.
+
+
+## Troubleshooting Connection Issues
+
+If Muse does not load in the app:
+
+1. First try with **no proxy or VPN** — both are optional, and a direct connection rules out a bad profile.
+2. If you use a proxy, re-check the host, port, and protocol in your config; a single wrong digit prevents connecting.
+3. If you imported a VPN profile (`.ovpn` or `.conf`), confirm your VPN client itself connects with that profile — OpenMuseAI stores and detects the profile, but routing is handled by your VPN client.
+4. Test the same network in a regular browser. If Muse also fails there, the issue is the network or region, not the app.
+5. Still stuck? Open an issue with your OS, whether a proxy/VPN was active, and the exact error you saw (without sharing passwords or private profile keys).
