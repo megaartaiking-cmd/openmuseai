@@ -101,3 +101,14 @@ If Muse does not load in the app:
 3. If you imported a VPN profile (`.ovpn` or `.conf`), confirm your VPN client itself connects with that profile — OpenMuseAI stores and detects the profile, but routing is handled by your VPN client.
 4. Test the same network in a regular browser. If Muse also fails there, the issue is the network or region, not the app.
 5. Still stuck? Open an issue with your OS, whether a proxy/VPN was active, and the exact error you saw (without sharing passwords or private profile keys).
+
+
+## Reporting a Bug So It Gets Fixed Fast
+
+A vague "it doesn't work" issue is hard to act on. Before opening one, note down:
+
+- **Your OS and app version** (for example Windows 10, OpenMuseAI v0.2.0) — or whether you ran it from source with `npm start`.
+- **How you connect:** direct, proxy (HTTP / HTTPS / SOCKS5), or an imported `.ovpn` / `.conf` VPN profile. Never paste proxy passwords or VPN keys into an issue.
+- **Exact steps** from launching the app to the failure, and the exact error text or a screenshot of it.
+- **Whether it also happens in a regular browser** on the same network — that one detail separates app bugs from network problems.
+- **What you already tried** from the troubleshooting steps above, so nobody asks you to repeat them.
